@@ -62,7 +62,7 @@ npm run dev
 Vite affiche ensuite l’adresse locale dans le terminal.
 
 ## UNIX
-Par des soucis d'installation, Monsieur Siegrist n'avait pas envie de faire la séance car, d'après lui, c'est un bordel sans nom pour installer WSL.  
+Par soucis d'installation, Monsieur Siegrist n'avait pas envie de faire la séance car, d'après lui, c'est un bordel sans nom pour installer WSL.  
 Mais après avoir crée [ce document](./WSL.md), le professeur vu une lueur d'espoir. Et à présent, il fera la séance avec ses premières.
 Ne me remerciez pas.
 
