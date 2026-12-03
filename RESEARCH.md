@@ -1,11 +1,11 @@
-# accès par la banquise 🐧
+# Accès par la banquise 🐧
 
-## prologue
+## Prologue
 
 Le papier suivant décrit mes étapes pour réussir à me connecter et à accéder à internet depuis mon ordinateur opérant sous Arch Linux.\
 Si vous n'utilisez pas Linux, voir _proxy_.
 
-### dépendances
+### Dépendances
 
 C'est surtout une histoire de bien-être parce que alterner entre plusieurs connexions c'est long.
 
@@ -22,11 +22,11 @@ sudo systemctl enable --now NetworkManager
 > [!TIP]
 > Ici, j'utilise **NetworkManager**. faites de même.
 
-## identifiants
+## Identifiants
 
 Avant de commencer, veuillez bien avoir vos **identifiants réseaux**.
 
-## pkcs12
+## Pkcs12
 
 On va d'abord commencer à voir si on **détecte** les **signaux** qui nous seront utiles:
 
@@ -82,7 +82,7 @@ Bag Attributes
 
 Si toutes les **étapes** ci-dessus se sont bien **passées**, on passe **maintenant** à la **connexion** (ne veut pas dire internet encore...)
 
-## extraction crt/key
+## Extraction crt/key
 
 Mais quelle peut bien être la **sécurité** **annoncée**:
 
@@ -120,7 +120,7 @@ mkdir -p ~/.config/wifi
 chmod 700 ~/.config/wifi
 ```
 
-Puis:
+Puis :
 
 ```bash
 openssl pkcs12 -in OnboardCertificate.pkcs12 \
@@ -144,7 +144,7 @@ Enfin:
 chmod 600 ~/.config/wifi/etablissement-client.key # restreint l'accès au fichier
 ```
 
-## eap-tls
+## EAP-TLS
 
 On va maintenant **crée le profil** EAP-TLS:
 
@@ -155,7 +155,7 @@ nmcli connection add type wifi \
   ssid "Etablissement"
 ```
 
-Puis:
+Puis :
 
 ```bash
 nmcli connection modify "Etablissement" \
@@ -196,7 +196,7 @@ On est maintenant **authentifié** sur le wifi sauf que on ne peut **pas** encor
 ping -c 4 1.1.1.1
 ```
 
-## recherche du proxy (facultatif)
+## Recherche du proxy (facultatif)
 
 Quand je veux `curl`, je ne vais **jamais** réussir à **recevoir** les paquets.
 
@@ -367,7 +367,15 @@ J'ai donc:
 
 9. **Conclus** que le réseau impose ce proxy.
 
-## proxy
+## Proxy
 
 Mais donc maintenant, comment utiliser ce proxy ?
 Malheureusement, va falloir le configurer manuellement pour chaque application...
+  
+Ou le mettre en variable d'environnement.
+*Exemple pour Hyprland* :
+
+```lua
+hl.env("http_proxy", "192.168.228.254:3128")
+hl.env("https_proxy","192.168.228.254:3128")
+```
