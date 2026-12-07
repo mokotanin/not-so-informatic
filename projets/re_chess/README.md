@@ -1,5 +1,4 @@
 # re:Chess
-
 ## Principe
 
 - Jeu d'échec classique
