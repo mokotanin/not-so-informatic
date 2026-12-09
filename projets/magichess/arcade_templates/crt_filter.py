@@ -4,8 +4,8 @@ from arcade.types.rect import LBWH
 from pyglet.math import Vec2
 
 # Store our screen dimensions & title in a convenient place
-SCREEN_WIDTH = 800
-SCREEN_HEIGHT = 1100
+SCREEN_WIDTH = 1920
+SCREEN_HEIGHT = 1080
 SCREEN_TITLE = "ShaderToy Demo"
 
 
