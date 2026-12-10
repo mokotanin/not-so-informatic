@@ -8,6 +8,7 @@ nsi.code-workspace/
 venv/
 side-projects/crabe/*/target/
 *.zip
+*.rar
 
 # --- react ---
 
