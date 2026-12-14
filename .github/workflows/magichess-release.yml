@@ -1,0 +1,30 @@
+
+name: MagicChess Release
+
+on:
+  push:
+    tags:
+      - "magichess-v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Create ZIP
+        run: |
+          cd projets
+          zip -r "$GITHUB_WORKSPACE/magichess.zip" magichess
+
+      - name: Publish Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "MagicChess ${{ github.ref_name }}"
+          generate_release_notes: true
+          files: magichess.zip
