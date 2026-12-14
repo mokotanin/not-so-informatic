@@ -463,7 +463,7 @@ class Game(arcade.Window):
             return f"Échec et mat ! Les {winner} gagnent  (R = rejouer)"
         if self.state == "stalemate":
             return "Pat : partie nulle  (R = rejouer)"
-        return f"Tour des {who}" + ("  — ÉCHEC !" if self.state == "check" else "")
+        return f"Trait aux {who}" + ("  — ÉCHEC !" if self.state == "check" else "")
 
     def _highlight(self, r, c, color):
         x, y = self.square_xy(r, c)
