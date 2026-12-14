@@ -38,19 +38,24 @@ print(total_conso(donnees, "2025-02-04"))
 
 
 def fuite_possible(donnees, jour) -> bool:
-    consecutivité = 0
-    for d in donnees:
-        val_heure = int(d["heure"][1])
-        if 0 <= val_heure <= 5 and d["chaude"] + d["froide"] != 0:
-            consecutivité += 1
-            if consecutivité == 3:
-                return True
-            else:
-                consecutivité = 0
-    return False
+    fuite_possible = False
+    compteur_consecutif = 3
+    for ele in donnees:
+        conv = int(ele["heure"][:2])
+
+    if (
+        ((ele["chaude"] + ele["froide"]) > 0)
+        and (0 < conv <= 5)
+        and (ele["jour"] == jour)
+    ):
+        compteur_consecutif -= 1
+        if compteur_consecutif == 0:
+            return True
+    else:
+        compteur_consecutif = 3
+    return fuite_possible
 
 
-print(fuite_possible(donnees, "2025-02-04"))
 # -----------------------------
 # Fonction fournie (erronée)
 # -----------------------------
@@ -65,15 +70,18 @@ def lissage_conso(valeurs):
     lisse = []
     for i in range(len(valeurs)):
         if i == 0:
-            m = (valeurs[i] + valeurs[i + 1]) / 2
+            m = (valeurs[i] + valeurs[i + 1] + valeurs[-1]) / 3
         elif i == len(valeurs) - 1:
-            m = (valeurs[i - 1] + valeurs[i]) / 2
+            m = (valeurs[i - 1] + valeurs[i] + valeurs[0]) / 3
         else:
-            m = (valeurs[i - 1] + valeurs[i] + valeurs[i + 1]) / 2
+            m = (valeurs[i - 1] + valeurs[i] + valeurs[i + 1]) / 3
         lisse.append(m)
 
     return lisse
 
+
+test = [10, 20, 30, 40, 50]
+print(lissage_conso(test))
 
 # -----------------------------
 # Espace pour les tests
