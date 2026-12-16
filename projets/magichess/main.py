@@ -8,7 +8,7 @@ class HomeView(arcade.View):
     def __init__(self):
         super().__init__()
         self.background = arcade.load_texture("./assets/backgrounds/city.png")
-        self.background2 = arcade.load_texture(".")
+        self.background2 = arcade.load_texture("./assets/backgrounds/house.png")
 
         # Boutons (UIAnchorLayout les centre automatiquement peu importe la taille de l'écran)
         self.manager = arcade.gui.UIManager()
@@ -37,34 +37,42 @@ class HomeView(arcade.View):
     def on_hide_view(self):
         self.manager.disable()
 
+    def _draw_side_texture(self, texture, zone_x, zone_w, zone_h):
+        """Dessine une texture 'cover' dans une zone rectangulaire, en coupant net
+        tout ce qui dépasse (grâce au scissor)."""
+        scale = max(zone_w / texture.width, zone_h / texture.height)
+        new_w = texture.width * scale
+        new_h = texture.height * scale
+
+        # Centrer horizontalement dans la zone
+        x = zone_x + (zone_w - new_w) / 2
+        y = (zone_h - new_h) / 2
+
+        # Scissor = uniquement la zone demandée
+        self.window.ctx.scissor = (zone_x, 0, zone_w, zone_h)
+        arcade.draw_texture_rect(texture, arcade.LBWH(x, y, new_w, new_h))
+        self.window.ctx.scissor = None  # Réactiver tout l'écran
+
     def on_draw(self):
         self.clear()
 
-        zone_w = int(self.window.width / 2)
-        zone_h = int(self.window.height)
+        # Dimensions de l'écran
+        w = int(self.window.width)
+        h = int(self.window.height)
 
-        # 1. Garder les proportions sans étirer
-        scale = max(zone_w / self.background.width, zone_h / self.background.height)
-        new_w = self.background.width * scale
-        new_h = self.background.height * scale
+        # Moitié gauche = city, moitié droite = house
+        half_w = w // 2
 
-        # 2. Aligner à gauche (x = 0) pour occuper toute la moitié gauche
-        # (ou x = (zone_w - new_w) / 2 si vous préférez centrer l'image dans cette moitié)
-        x = 0
-        y = (zone_h - new_h) / 2
-
-        # 3. Couper net l'affichage à la moitié de l'écran (zone_w)
-        self.window.ctx.scissor = (0, 0, zone_w, zone_h)
-        arcade.draw_texture_rect(self.background, arcade.LBWH(x, y, new_w, new_h))
-        self.window.ctx.scissor = (
-            None  # Très important : réactiver tout l'écran pour la suite
+        self._draw_side_texture(self.background, zone_x=0, zone_w=half_w, zone_h=h)
+        self._draw_side_texture(
+            self.background2, zone_x=half_w, zone_w=w - half_w, zone_h=h
         )
 
-        # 4. Dessiner le reste normalement sur tout l'écran
+        # Titre par-dessus
         arcade.draw_text(
             "MON JEU",
-            self.window.width / 2,
-            self.window.height * 0.75,
+            w / 2,
+            h * 0.75,
             arcade.color.WHITE,
             font_size=50,
             anchor_x="center",
@@ -80,7 +88,6 @@ class HomeView(arcade.View):
 
 
 def main():
-    # Ajouter fullscreen=True ici
     window = arcade.Window(title=SCREEN_TITLE, fullscreen=True)
     window.show_view(HomeView())
     arcade.run()
